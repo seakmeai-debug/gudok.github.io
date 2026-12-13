@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Гудок: выбей номер</title>
 <meta name="claude:search" content="Игра, где выбивают красивые телефонные номера России, Китая, Германии, США и других стран, а также анонимные, за игровые монеты. Есть тарифы, редкости с шансами, коллекция и продажа номеров. Симулятор открытия симок.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -62,6 +63,67 @@ input{width:100%;margin-top:10px;padding:12px 14px;border-radius:99px;border:2px
 .ava{width:96px;height:96px;margin:14px auto 0;border-radius:50%;border:5px solid var(--card);background:var(--s);color:#fff;font:800 36px/86px Unbounded,system-ui,sans-serif;object-fit:cover;display:block}
 div.li{gap:8px}
 div.li b{text-align:right}
+
+/* ===== оформление v3 ===== */
+:root{--r:20px;--lime:#c8f26a;--line:#8882}
+.card{--c:var(--card)}
+body{background-image:radial-gradient(120% 60% at 50% -10%,#7b6cff66,transparent 70%),radial-gradient(60% 40% at 100% 100%,#ff5d2e1f,transparent 70%);background-attachment:fixed;letter-spacing:.005em}
+main{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+h2{font-size:17px;margin:22px 4px 8px;letter-spacing:-.01em}
+small{font-size:13px;line-height:1.35}
+header{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 30px -12px #0006}
+h1{font-size:22px;letter-spacing:-.03em}
+#bal{display:flex;align-items:center;gap:8px;box-shadow:inset 0 -2px 0 #0002;font-weight:800}
+#bal::before{content:'';width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,transparent 45%),#2f6b00;flex:none}
+/* SIM-карта */
+.simw{margin-top:16px;filter:drop-shadow(0 18px 24px color-mix(in srgb,var(--c,#7b6cff) 45%,#0007))}
+.simw .lcd{margin:0;border-radius:24px;clip-path:polygon(0 0,calc(100% - 52px) 0,100% 52px,100% 100%,0 100%);overflow:hidden;box-shadow:none;background:linear-gradient(160deg,#fff 35%,color-mix(in srgb,var(--c,#7b6cff) 30%,#fff));min-height:210px;padding:22px 18px}
+.simw .lcd::after{right:auto;left:18px;top:20px;width:54px;height:42px}
+.simw .lcd::before{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#fff9 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.simw .lcd.win::before{animation:sheen .9s .15s ease-out}
+@keyframes sheen{to{transform:translateX(120%)}}
+.simw .lcd.win{animation:pop .45s}
+#num{margin:14px 0 10px;letter-spacing:-.02em}
+.tag{box-shadow:0 0 16px color-mix(in srgb,var(--c) 60%,transparent);font-size:13px}
+/* кнопка запуска */
+#go{border-radius:24px;background:linear-gradient(#ff7b4f,#ff5d2e);box-shadow:0 6px 0 #a93410,0 14px 24px -8px #ff5d2e99;margin-top:14px}
+#go:active:enabled{transform:translateY(4px);box-shadow:0 2px 0 #a93410}
+#go:disabled{box-shadow:0 6px 0 #a93410;filter:grayscale(.4)}
+/* переключатели */
+.seg{border:1px solid var(--line);margin-top:12px}
+.seg button{border-radius:18px;font-size:14px}
+.seg button.on{background:var(--hot);color:#1b0a04;box-shadow:0 3px 10px #ff5d2e55}
+.seg button[data-a=adm],.seg button[data-a=bet],.seg button[data-a=claim]{background:var(--ink);color:var(--bg);box-shadow:none}
+select,input{border:1px solid var(--line);box-shadow:0 2px 0 #0001}
+input{border-color:var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+/* карточки */
+.card{border-left:0;position:relative;overflow:hidden;border:1px solid var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 20%,var(--card)),var(--card) 60%);box-shadow:0 6px 16px -10px #0006;padding:14px 16px 14px 20px}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.prof{background:linear-gradient(var(--s) 70px,var(--card) 70px)}
+.prof::before{display:none}
+.card.row b,.card .row b{font-variant-numeric:tabular-nums}
+.card .row{margin-top:6px}
+.card button.on{padding:9px 14px;font-size:14px}
+.card button.on:disabled{background:var(--line);color:var(--mut)}
+.li{padding:16px 2px}
+.card .li:last-child{border-bottom:0}
+.tiles button{background:linear-gradient(150deg,var(--card),color-mix(in srgb,var(--lime) 18%,var(--card)));border:1px solid var(--line);box-shadow:0 8px 18px -12px #0008}
+.tiles button:nth-child(2){background:linear-gradient(150deg,var(--card),color-mix(in srgb,var(--hot) 18%,var(--card)))}
+.tiles button b{font-family:Unbounded,system-ui,sans-serif;font-size:14px}
+/* нижняя панель */
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:26px;background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 14px 34px -10px #000a;max-width:416px;margin:auto}
+nav button{border-radius:20px;padding:8px 0;color:var(--mut)}
+nav button.on{background:var(--hot);color:#1b0a04;box-shadow:0 4px 12px #ff5d2e66}
+
+/* ===== фон: волны сигнала, свечение и точечная сетка ===== */
+:root{--ring:#17164a12;--dot:#17164a1c;--g1:#7b6cff44;--g2:#ff5d2e2e;--g3:#45e8ff2e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ring:#ffffff10;--dot:#ffffff14;--g1:#7b6cff77;--g2:#ff5d2e4d;--g3:#45e8ff3d}}
+:root[data-theme=dark]{--ring:#ffffff10;--dot:#ffffff14;--g1:#7b6cff77;--g2:#ff5d2e4d;--g3:#45e8ff3d}
+body{background-image:none;background-attachment:scroll}
+body::before,body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{background:radial-gradient(60% 38% at 12% 12%,var(--g1),transparent 70%),radial-gradient(45% 30% at 95% 30%,var(--g3),transparent 70%),radial-gradient(60% 40% at 85% 95%,var(--g2),transparent 70%),radial-gradient(var(--dot) 1px,transparent 1.6px) 0 0/22px 22px}
+body::after{background:repeating-radial-gradient(circle at 50% -8%,transparent 0 58px,var(--ring) 59px 61px);-webkit-mask-image:linear-gradient(#000 25%,transparent 85%);mask-image:linear-gradient(#000 25%,transparent 85%)}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
@@ -69,6 +131,7 @@ div.li b{text-align:right}
 <main><header><h1>Гудок</h1><div id="bal"></div></header><div id="view"></div></main>
 <nav id="nav"></nav>
 <script>
+(()=>{'use strict';
 const C=[['🇷🇺 Россия','+7',1,['903','916','925','977','999']],['🇺🇦 Украина','+380',.8,['50','63','67','93','99']],['🇰🇿 Казахстан','+7',.6,['701','707','747','771','777']],
 ['🕶 Анонимные','+888',2,['00','01','04','07','08']],['🇨🇳 Китай','+86',.9,['130','138','156','177','188']],['🇩🇪 Германия','+49',1.2,['151','160','170','171','175']],['🇺🇸 США','+1',1,['212','305','310','646','917']],['🇬🇧 Британия','+44',1.2,['74','75','77','78','79']],['🇹🇷 Турция','+90',.7,['530','532','542','555','505']],
 ['🇧🇾 Беларусь','+375',.7,['29','33','44']],
@@ -127,32 +190,57 @@ const C=[['🇷🇺 Россия','+7',1,['903','916','925','977','999']],['🇺
 ['🇳🇬 Нигерия','+234',.5,['80','90']],
 ['🇿🇦 ЮАР','+27',.7,['72','82']],
 ['🇲🇳 Монголия','+976',.6,['88','99']]];
-const V={'Россия':['₽',1],'Украина':['₴',2.4],'Казахстан':['₸',.2],'Анонимные':['$',100],'Китай':['¥',14],'Германия':['€',115],'США':['$',100],'Британия':['£',135],'Турция':['₺',2.5],'Беларусь':['Br',30],'Узбекистан':['сум',.008],'Киргизия':['сом',1.15],'Таджикистан':['сомони',10.5],'Армения':['֏',.26],'Азербайджан':['₼',59],'Грузия':['₾',37],'Молдова':['лей',6],'Польша':['zł',27],'Франция':['€',115],'Италия':['€',115],'Испания':['€',115],'Португалия':['€',115],'Нидерланды':['€',115],'Бельгия':['€',115],'Швейцария':['CHF',123],'Австрия':['€',115],'Швеция':['SEK',10.5],'Норвегия':['NOK',10],'Финляндия':['€',115],'Дания':['DKK',15.5],'Чехия':['Kč',4.7],'Сербия':['RSD',1],'Греция':['€',115],'Румыния':['RON',23],'Болгария':['€',115],'Литва':['€',115],'Латвия':['€',115],'Эстония':['€',115],'Израиль':['₪',30],'ОАЭ':['AED',27],'Саудовская Аравия':['SAR',27],'Индия':['₹',1.15],'Япония':['¥',.65],'Южная Корея':['₩',.07],'Таиланд':['฿',3],'Вьетнам':['₫',.004],'Индонезия':['Rp',.006],'Филиппины':['₱',1.7],'Малайзия':['RM',23],'Сингапур':['S$',77],'Гонконг':['HK$',13],'Австралия':['A$',65],'Новая Зеландия':['NZ$',57],'Канада':['C$',72],'Мексика':['MX$',5.5],'Бразилия':['R$',18],'Аргентина':['ARS',.07],'Чили':['CLP',.11],'Колумбия':['COP',.025],'Куба':['CUP',4],'Египет':['E£',2],'Марокко':['MAD',11],'Нигерия':['₦',.065],'ЮАР':['R',5.7],'Монголия':['₮',.028]};
+const V={'Россия':['₽',1],'Украина':['₴',2.4],'Казахстан':['₸',.2],'Анонимные':['₽',1],'Китай':['¥',14],'Германия':['€',115],'США':['$',100],'Британия':['£',135],'Турция':['₺',2.5],'Беларусь':['Br',30],'Узбекистан':['сум',.008],'Киргизия':['сом',1.15],'Таджикистан':['сомони',10.5],'Армения':['֏',.26],'Азербайджан':['₼',59],'Грузия':['₾',37],'Молдова':['лей',6],'Польша':['zł',27],'Франция':['€',115],'Италия':['€',115],'Испания':['€',115],'Португалия':['€',115],'Нидерланды':['€',115],'Бельгия':['€',115],'Швейцария':['CHF',123],'Австрия':['€',115],'Швеция':['SEK',10.5],'Норвегия':['NOK',10],'Финляндия':['€',115],'Дания':['DKK',15.5],'Чехия':['Kč',4.7],'Сербия':['RSD',1],'Греция':['€',115],'Румыния':['RON',23],'Болгария':['€',115],'Литва':['€',115],'Латвия':['€',115],'Эстония':['€',115],'Израиль':['₪',30],'ОАЭ':['AED',27],'Саудовская Аравия':['SAR',27],'Индия':['₹',1.15],'Япония':['¥',.65],'Южная Корея':['₩',.07],'Таиланд':['฿',3],'Вьетнам':['₫',.004],'Индонезия':['Rp',.006],'Филиппины':['₱',1.7],'Малайзия':['RM',23],'Сингапур':['S$',77],'Гонконг':['HK$',13],'Австралия':['A$',65],'Новая Зеландия':['NZ$',57],'Канада':['C$',72],'Мексика':['MX$',5.5],'Бразилия':['R$',18],'Аргентина':['ARS',.07],'Чили':['CLP',.11],'Колумбия':['COP',.025],'Куба':['CUP',4],'Египет':['E£',2],'Марокко':['MAD',11],'Нигерия':['₦',.065],'ЮАР':['R',5.7],'Монголия':['₮',.028]};
 // курсы игровые: сколько рублей в одной единице
 const m=(v,i=0)=>{const[c,k]=V[C[i][0].slice(C[i][0].indexOf(' ')+1)];return Math.round(v/k).toLocaleString('ru')+' '+c};
 const P=[['Стандарт',3000,1],['Плюс',5400,2],['Элит',10200,4]];
 // название, шанс %, цена, цвет
-const R=[['Обычный',77,600,'#c4c6d4'],['Необычный',14,2700,'#4be07a'],['Редкий',7,7500,'#55a8ff'],['Эпический',1.5,30000,'#c98bff'],['Легендарный',.45,120000,'#ffb52e'],['Божественный',.05,900000,'#45e8ff'],['Анонимный',.001,10000000000,'#ff2e63']];
+const R=[['Обычный',77,600,'#c4c6d4'],['Необычный',14,2700,'#4be07a'],['Редкий',7,7500,'#55a8ff'],['Эпический',1.5,30000,'#c98bff'],['Легендарный',.45,120000,'#ffb52e'],['Божественный',.05,900000,'#45e8ff'],['Анонимный',.001,100000000,'#ff2e63']];
 let s={v:2,bal:150000,inv:[],day:'',opens:0,best:0},tab=0,co=0,pl=0,qty=1,last=[],busy=false,msg='',page='';
-try{const d=JSON.parse(localStorage.getItem('gudok'));if(d&&Array.isArray(d.inv)){if(!d.v){d.v=2;d.bal*=30;d.inv.forEach(x=>x.p*=30)}s=d}}catch(e){}
-const save=()=>{try{localStorage.setItem('gudok',JSON.stringify(s))}catch(e){}};
+// сохранение подписано: ручная правка localStorage ломает подпись, и прогресс сбрасывается
+const SALT='gdk#7Qm2xV9pLr4Z';
+const H=t=>{t=SALT+t;let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)+t.length.toString(36)};
+let tamper=false;
+try{
+ const raw=localStorage.getItem('gudok');
+ if(raw){
+  const o=JSON.parse(raw);let d=null;
+  if(o&&typeof o.d==='string'){if(o.h===H(o.d))d=JSON.parse(o.d);else tamper=true}
+  else if(o&&Array.isArray(o.inv)){if(localStorage.getItem('gudok_sig'))tamper=true;else d=o}
+  if(d&&Array.isArray(d.inv)&&isFinite(d.bal)){if(!d.v){d.v=2;d.bal*=30;d.inv.forEach(x=>x.p*=30)}s=d}
+ }
+}catch(e){}
+const save=()=>{try{const d=JSON.stringify(s);localStorage.setItem('gudok',JSON.stringify({d,h:H(d)}));localStorage.setItem('gudok_sig','1')}catch(e){}};
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.random()*n|0;
 const I=['M6 3h8l4 4v14H6zM9 12h6v5H9z','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z','M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-8 15-8 16 0','M4 6h16M4 12h16M4 18h16'];
-const chance=i=>i?R[i][1]*P[pl][2]:100-23*P[pl][2];
-const cost=()=>Math.round(P[pl][1]*C[co][2])*qty;
+const chance=i=>i?R[i][1]*P[pl][2]*(s.luck||1):Math.max(0,100-23*P[pl][2]*(s.luck||1));
+const cost=()=>s.free?0:Math.round(P[pl][1]*C[co][2])*qty;
 const cur=i=>V[C[i||0][0].slice(C[i||0][0].indexOf(' ')+1)][0];
 const K=Object.fromEntries(Object.values(V));
 const have=c=>c==='₽'?s.bal:(s.w&&s.w[c])||0;
 const add=(c,v)=>{if(c==='₽')s.bal+=v;else{s.w=s.w||{};s.w[c]=have(c)+v}};
 const pay=()=>Math.round(cost()/K[cur(co)]);
-const sell=x=>add(cur(x.c),Math.round(val(x)/K[cur(x.c)]));
+const sell=x=>add('₽',Math.round(val(x)));
 const num=(c)=>have(c).toLocaleString('ru')+' '+c;
 let xf='₽',xt='$';
 const opts=sel=>Object.keys(K).map(c=>`<option ${c===sel?'selected':''}>${c}</option>`).join('');
 // всего 100 анонимных номеров, выпавший в пул не возвращается
 // пул: 100 случайных номеров +888 XXXX, среди них всегда есть +888 8888 (194 млрд $)
-const anonP=n=>n==='+888 8888'?194e9*100:R[6][2];
+// цена анонимного зависит от красоты 4 цифр (в ₽)
+const ANON_TIERS=[['+888 8888','194 млрд'],['AAAA (5555, 0000...)','100 млрд'],['1234 или 4321','20 млрд'],['AAAB или BAAA','10 млрд'],['AABB или ABAB','3 млрд'],['ABBA (1221)','1 млрд'],['остальные','100 млн']];
+function anonP(n){
+ const d=String(n).slice(-4);
+ if(!/^\d{4}$/.test(d))return R[6][2];
+ if(d==='8888')return 194e9;
+ if(/^(\d)\1{3}$/.test(d))return 100e9;
+ const a=[...d].map(Number);
+ if(a.every((x,i)=>!i||x-a[i-1]===1)||a.every((x,i)=>!i||a[i-1]-x===1))return 20e9;
+ if(/(\d)\1\1/.test(d))return 10e9;
+ if(/^(\d)\1(\d)\2$/.test(d)||/^(\d)(\d)\1\2$/.test(d))return 3e9;
+ if(d[0]===d[3]&&d[1]===d[2])return 1e9;
+ return R[6][2];
+}
 function pool(){
  if(!s.ap){const n=Math.max(0,100-(s.anon||[]).length),set=new Set();
   if(n)set.add('8888');
@@ -175,6 +263,8 @@ s.inv.forEach(x=>{if(x.r===6)x.p=anonP(x.n)});
 function make(){
  let x=Math.random()*100,r=0;
  while(r<5&&x>chance(r)){x-=chance(r);r++}
+ return build(r,co)}
+function build(r,cc){
  const a=rnd(10),b=(a+1+rnd(9))%10,q=()=>rnd(10);
  let t=Array.from({length:7},q).join('');
  if(r===1)t=''+q()+q()+q()+a+a+b+b;
@@ -182,17 +272,18 @@ function make(){
  if(r===3)t=''+a+a+a+b+b+b+b;
  if(r===4)t=q()+String(a).repeat(6);
  if(r===5)t=String(a).repeat(7);
- const c=C[co];
- return{c:co,n:`${c[1]} ${c[3][rnd(c[3].length)]} ${t.slice(0,3)}-${t.slice(3,5)}-${t.slice(5)}`,r,p:Math.round(R[r][2]*c[2])};
+ const c=C[cc];
+ return{c:cc,n:`${c[1]} ${c[3][rnd(c[3].length)]} ${t.slice(0,3)}-${t.slice(3,5)}-${t.slice(5)}`,r,p:Math.round(R[r][2]*c[2])};
 }
 const tag=r=>`<span class="tag" style="--c:${R[r][3]}">${R[r][0]}</span>`;
-const item=(x,i)=>`<div class="card" style="--c:${R[x.r][3]}"><b>${x.n}</b><div class="row"><small>${R[x.r][0]}</small><button class="on" data-a="sell" data-v="${i}">+${m(val(x),x.c)}</button></div></div>`;
+const item=(x,i)=>`<div class="card" style="--c:${R[x.r][3]}"><b>${x.n}</b><div class="row"><small>${R[x.r][0]}</small><button class="on" data-a="sell" data-v="${i}">+${m(val(x))}</button></div></div>`;
 const seg=(a,list,cur)=>`<div class="seg">${list.map((t,i)=>`<button data-a="${a}" data-v="${i}" class="${i===cur?'on':''}">${t}</button>`).join('')}</div>`;
-function screen(x){return`<div class="lcd${x?' win':''}" ${x?`style="--c:${R[x.r][3]}"`:''}>${x?tag(x.r):'<b>Новая симка</b>'}<div id="num">${x?x.n:C[co][1]+' ••• •••-••-••'}</div>${x?`<b>Оценка: ${m(x.p,x.c)}</b>`:'Жми кнопку и лови номер'}</div>`}
+function screen(x){return`<div class="simw"${x?` style="--c:${R[x.r][3]}"`:''}><div class="lcd${x?' win':''}" ${x?`style="--c:${R[x.r][3]}"`:''}>${x?tag(x.r):'<b>Новая симка</b>'}<div id="num">${x?x.n:C[co][1]+' ••• •••-••-••'}</div>${x?`<b>Оценка: ${m(val(x))}</b>`:'Жми кнопку и лови номер'}</div></div>`}
 // сюда впиши ссылку на своего бота
 const LINK='';
 const user=()=>window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initDataUnsafe.user;
-const val=x=>x.p*(s.named?1.5:1);
+const ME_NAME=(()=>{const u=user();return u&&u.username?String(u.username).toLowerCase():''})();
+const val=x=>x.p*(s.named?1.5:1)*(s.mult||1);
 function gen(){const o=co,q=pl;co=rnd(C.length);if(co===3)co=0;pl=rnd(3);const x=make();co=o;pl=q;return x}
 function daily(){
  const t=new Date().toDateString();
@@ -217,7 +308,7 @@ function menu(today){
   market:['Рынок игроков','4 лота',()=>d.market.map((x,i)=>`<div class="card" style="--c:${R[x.r][3]}"><b>${x.n}</b><div class="row"><small>${R[x.r][0]}</small><button class="on" data-a="buy" data-v="${i}" ${s.bal<x.p*1.3?'disabled':''}>${m(x.p*1.3)}</button></div></div>`).join('')+'<small>Продавцы пока боты, лоты меняются раз в день.</small>'],
   bets:['Пари','комиссия 10%',()=>`<div class="card">Орёл или решка на игровые рубли. Выигрыш 90% от ставки.<input id="bet" type="number" inputmode="numeric" min="1" placeholder="Ставка, есть ${num('₽')}"><div class="seg"><button class="on" data-a="bet">Орёл</button><button class="on" data-a="bet">Решка</button></div></div>`],
   ex:['Переводы и обмен',`${Object.keys(K).length} валют`,()=>`<div class="card"><small>Отдаю</small><select id="xf">${opts(xf)}</select><input id="xa" type="number" inputmode="numeric" min="1" placeholder="Сумма, есть ${num(xf)}"><small>Получаю</small><select id="xt">${opts(xt)}</select><div class="seg"><button data-a="max">Всё</button><button class="on" data-a="ex">Обменять</button></div></div>`+Object.keys(s.w||{}).filter(c=>s.w[c]).map(c=>`<div class="card row">Кошелёк<b>${num(c)}</b></div>`).join('')],
-  rules:['Шансы и правила','',()=>`<div class="card">Выпускай номера, продавай их и собирай коллекцию. Все деньги игровые.</div>`+R.map((r,i)=>`<div class="card row" style="--c:${r[3]}"><span>${r[0]}</span><b>${+chance(i).toFixed(3)}%</b></div>`).join('')]
+  rules:['Шансы и правила','',()=>`<div class="card">Выпускай номера, продавай их и собирай коллекцию. Все деньги игровые.</div>`+R.map((r,i)=>`<div class="card row" style="--c:${r[3]}"><span>${r[0]}</span><b>${+chance(i).toFixed(3)}%</b></div>`).join('')+`<div class="card"><b>Цены на анонимные +888</b>${ANON_TIERS.map(t=>`<div class="row"><small>${t[0]}</small><b>${t[1]} ₽</b></div>`).join('')}</div>`]
  };
  if(isAdmin())P_.admin=['Админка','только для тебя',adminPage];
  else if(page==='admin')page='';
@@ -240,46 +331,94 @@ function profile(){
  `<h2>Витрина</h2>${screen(best)}<div class="card">${row('Номеров в коллекции',s.inv.length)}${row('Стоимость коллекции',m(s.inv.reduce((a,x)=>a+val(x),0)))}${row('Всего круток',s.opens)}${row('Лучший номер',best?best.n:'-')}</div>`;
 }
 const ADMIN='zxcxcorace';
-const isAdmin=()=>{const u=user();return !!u&&String(u.username).toLowerCase()===ADMIN};
-let ar=5,aco=0,asure=0,open_=false;
+// админка видна только аккаунту ADMIN в Telegram, всем остальным её нет вообще
+const isAdmin=()=>ME_NAME===ADMIN;
+let ar=5,aco=0,aq=1,asure=0,open_=false;
 // в файле лежит только хеш пароля
 const HASH='14bc43b4536f11e7788ec35eb29909e0806148f500d9d9658a8600419e0fbffd';
 async function login(){
- const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('pw').value));
- open_=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')===HASH;
- msg=open_?'':'Неверный пароль';draw();
+ try{
+  const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('pw').value));
+  open_=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')===HASH;
+  msg=open_?'':'Неверный пароль';
+ }catch(e){msg='Браузер не даёт проверить пароль (нужен https)'}
+ draw();
 }
-function give(r){
- if(r===6){
-  s.anon=s.anon||[];if(s.anon.length>=100)return null;
-  return takeAnon();
- }
- const o=co,q=pl;co=aco;pl=2;let x;do x=make();while(x.r!==r);co=o;pl=q;return x;
+function give(r,c){
+ if(r===6||c===3)return takeAnon();
+ return build(r,c);
 }
 const got=x=>{if(x){s.inv.unshift(x);s.best=Math.max(s.best,x.r)}return x};
 function adminPage(){
  if(!open_)return`<div class="card"><input id="pw" type="password" placeholder="Пароль" autocomplete="off"><div class="seg"><button class="on" data-a="adm" data-v="login">Войти</button></div></div>`;
- const b=(a,t)=>`<button data-a="adm" data-v="${a}">${t}</button>`;
- return`<div class="card"><b>Деньги</b><select id="ac">${opts('₽')}</select><input id="an" type="number" placeholder="Сумма"><div class="seg">${b('add','Добавить')}${b('set','Поставить')}</div></div>`+
- `<div class="card"><b>Номера</b><select id="ar">${R.map((r,i)=>`<option value="${i}" ${i===ar?'selected':''}>${r[0]}</option>`).join('')}</select><select id="aco">${C.map((c,i)=>i===3?'':`<option value="${i}" ${i===aco?'selected':''}>${c[0]}</option>`).join('')}</select><div class="seg">${b('give','Выдать')}${b('next','Выпадет следующим')}</div><input id="at" placeholder="Свой номер, любой текст">${b('own','Создать свой номер')}</div>`+
- `<div class="card"><b>Игра</b><input id="ao" type="number" placeholder="Всего круток, сейчас ${s.opens}"><div class="seg">${b('opens','Поставить крутки')}${b('daily','Сбросить бонусы')}</div><div class="seg">${b('anon','Вернуть все 100 анонимных')}${b('quests','Сбросить награды')}</div><div class="seg">${b('clear','Очистить коллекцию')}${b('wipe',asure?'Точно сбросить всё?':'Сбросить всё')}</div></div>`;
+ const b=(a,t)=>`<button class="on" data-a="adm" data-v="${a}">${t}</button>`;
+ const sel=(id,list,cur)=>`<select id="${id}">${list.map(([v,t])=>`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${t}</option>`).join('')}</select>`;
+ const mul=[1,10,100,1000,10000,1000000].map(n=>[n,'×'+n.toLocaleString('ru')]);
+ return`<div class="card"><b>Деньги</b><select id="ac">${opts('₽')}</select><input id="an" inputmode="numeric" placeholder="Сумма"><div class="seg">${b('add','Добавить')}${b('sub','Забрать')}${b('set','Поставить')}</div><div class="seg">${b('m1','+1 млн ₽')}${b('m2','+1 млрд ₽')}${b('m3','+1 трлн ₽')}</div><div class="seg">${b('allcur','+1 млрд в каждой валюте')}</div></div>`+
+ `<div class="card"><b>Выдать номера</b>${sel('ar',R.map((r,i)=>[i,r[0]]),ar)}${sel('aco',C.map((c,i)=>[i,i===3?'🕶 Анонимные +888':c[0]]),aco)}<input id="aq" inputmode="numeric" value="${aq}" placeholder="Сколько штук, до 1000"><input id="apr" inputmode="numeric" placeholder="Цена в ₽ (пусто = обычная)"><div class="seg">${b('give','Выдать')}${b('next','Выпадут в круток')}</div></div>`+
+ `<div class="card"><b>Свой номер</b><input id="at" placeholder="Любой текст, например +7 777 777-77-77"><div class="seg">${b('own','Создать (редкость, страна и цена сверху)')}</div><input id="ad" inputmode="numeric" maxlength="4" placeholder="Анонимный: 4 цифры, например 5273"><div class="seg">${b('anonset','Выдать +888 XXXX')}</div><div class="seg">${b('allanon','Выдать все оставшиеся анонимные')}${b('oneeach','По одному каждой редкости')}</div></div>`+
+ `<div class="card"><b>Читы</b><small>Бесплатные крутки</small>${sel('afr',[[0,'Выкл'],[1,'Вкл']],s.free?1:0)}<small>Удача, множитель шансов</small>${sel('alk',mul,s.luck||1)}<small>Множитель цены продажи</small>${sel('asm',mul,s.mult||1)}<div class="seg">${b('cheats','Применить')}</div></div>`+
+ `<div class="card"><b>Коллекция</b><div class="seg">${b('sellall','Продать всё')}${b('x2','Цены ×2')}${b('clear','Очистить')}</div></div>`+
+ `<div class="card"><b>Игра</b><input id="ao" inputmode="numeric" placeholder="Всего круток, сейчас ${s.opens}"><div class="seg">${b('opens','Поставить крутки')}${b('daily','Сбросить бонусы')}</div><div class="seg">${b('claimall','Забрать все награды')}${b('quests','Сбросить награды')}</div><div class="seg">${b('anon','Вернуть все 100 анонимных')}${b('wipe',asure?'Точно сбросить всё?':'Сбросить всё')}</div></div>`;
 }
 function admin(a){
  if(!isAdmin())return;
  if(a==='login'){login();return}
  if(!open_)return;
- const v=id=>$(id).value,int=id=>Math.floor(+v(id));
+ const v=id=>{const e=$(id);return e?e.value:''};
+ const nn=id=>{const n=Math.floor(+String(v(id)).replace(/[\s_,]/g,''));return isFinite(n)?n:NaN};
+ const int=id=>{const n=Math.floor(+v(id));return isFinite(n)?n:0};
+ ar=Math.min(6,Math.max(0,int('ar')));aco=Math.min(C.length-1,Math.max(0,int('aco')));
+ const k=Math.min(1000,Math.max(1,nn('aq')||1));aq=k;
+ const pr=v('apr').trim()===''?null:Math.max(0,nn('apr')||0);
  msg='Готово';
- if(a==='add'||a==='set'){const c=v('ac'),n=int('an');if(v('an')===''||!isFinite(n))msg='Введи сумму';else add(c,a==='add'?n:n-have(c))}
- if(a==='give'||a==='next'){ar=int('ar');aco=int('aco');
-  if(a==='give'){const x=got(give(ar));msg=x?'Выдан '+x.n:'Анонимные кончились'}
-  else{s.next={r:ar,c:aco};msg='Следующим выпадет: '+R[ar][0]}}
- if(a==='own'){const t=v('at').trim();if(t){got({c:aco,n:esc(t),r:int('ar'),p:R[int('ar')][2]})}else msg='Впиши номер'}
- if(a==='opens'){if(v('ao')!=='')s.opens=Math.max(0,int('ao'));else msg='Впиши число'}
- if(a==='daily'){s.day=s.wheel='';s.d=null}
- if(a==='anon'){s.anon=[];s.ap=null}
- if(a==='quests'){s.album=[];s.tasks=[]}
+ if(a==='add'||a==='sub'||a==='set'){
+  const c=v('ac'),n=nn('an');
+  if(v('an')===''||isNaN(n))msg='Введи сумму';
+  else if(a==='add')add(c,n);
+  else if(a==='sub')add(c,-Math.min(n,have(c)));
+  else add(c,n-have(c));
+ }
+ if(a==='m1')add('₽',1e6);
+ if(a==='m2')add('₽',1e9);
+ if(a==='m3')add('₽',1e12);
+ if(a==='allcur')Object.keys(K).forEach(c=>add(c,1e9));
+ if(a==='give'){
+  let n=0;
+  for(let i=0;i<k;i++){const x=give(ar,aco);if(!x){msg='Анонимные кончились, выдано '+n;break}if(pr!=null)x.p=pr;got(x);n++}
+  if(n&&msg==='Готово')msg=n===1?'Выдан '+s.inv[0].n:'Выдано номеров: '+n;
+ }
+ if(a==='next'){s.next={r:ar,c:aco,n:k};msg=`Следующие ${k} круток: ${R[ar][0]}`}
+ if(a==='own'){
+  const t=v('at').trim();
+  if(!t)msg='Впиши номер';
+  else got({c:aco,n:esc(t),r:ar,p:pr!=null?pr:Math.round(R[ar][2]*C[aco][2])});
+ }
+ if(a==='anonset'){
+  const d=v('ad').replace(/\D/g,'');
+  if(d.length!==4)msg='Нужно ровно 4 цифры';
+  else{
+   const p=pool(),i=p.indexOf(d);
+   if(i>=0){p.splice(i,1);s.anon.push(d)}
+   const n='+888 '+d;
+   got({c:3,n,r:6,p:pr!=null?pr:anonP(n)});msg='Выдан '+n;
+  }
+ }
+ if(a==='allanon'){let n=0,x;while((x=takeAnon())){got(x);n++}msg='Выдано анонимных: '+n}
+ if(a==='oneeach'){for(let r=0;r<7;r++)got(give(r,aco));msg='Выдано по одному каждой редкости'}
+ if(a==='sellall'){const n=s.inv.length;s.inv.forEach(sell);s.inv=[];last=[];msg='Продано номеров: '+n}
+ if(a==='x2')s.inv.forEach(x=>x.p*=2);
  if(a==='clear'){s.inv=[];last=[]}
+ if(a==='cheats'){s.free=+v('afr')?1:0;s.luck=+v('alk')||1;s.mult=+v('asm')||1;msg='Читы применены'}
+ if(a==='opens'){const n=nn('ao');if(v('ao')===''||isNaN(n))msg='Впиши число';else s.opens=Math.max(0,n)}
+ if(a==='daily'){s.day=s.wheel='';s.d=null}
+ if(a==='claimall'){
+  s.album=s.album||[];s.tasks=s.tasks||[];
+  sets().forEach((g,i)=>{if(!s.album.includes(i)){s.album.push(i);s.bal+=g[3]}});
+  quests().forEach((g,i)=>{if(!s.tasks.includes(i)){s.tasks.push(i);s.bal+=g[3]}});
+ }
+ if(a==='quests'){s.album=[];s.tasks=[]}
+ if(a==='anon'){s.anon=[];s.ap=null}
  if(a==='wipe'){if(!asure){asure=1;msg='Нажми ещё раз для сброса';return}s={v:2,bal:150000,inv:[],day:'',opens:0,best:0,since:Date.now()};last=[]}
  asure=0;
 }
@@ -291,14 +430,15 @@ function draw(){
  if(tab===0){
   const top=last.reduce((m,x)=>!m||x.r>m.r?x:m,null);
   h=screen(top)+`<select id="co" aria-label="Страна">${C.map((c,i)=>i===3?'':`<option value="${i}" ${i===co?'selected':''}>${c[0]} ${c[1]}</option>`).join('')}</select>`+seg('pl',P.map(p=>`${p[0]}<br><small>${m(Math.round(p[1]*C[co][2]),co)}</small>`),pl)+seg('qty',['1×','5×'],qty>1?1:0)+
-  `<div class="card row" style="--c:${R[6][3]}"><span>Анонимные +888</span><b>осталось ${100-(s.anon||[]).length} из 100</b></div>`+
+  `<div class="card row" style="--c:${R[6][3]}"><span>Анонимные +888</span><b>осталось ${Math.max(0,100-(s.anon||[]).length)} из 100</b></div>`+
   `<button id="go" data-a="go" ${have(cur(co))<pay()?'disabled':''}>Выпустить за ${m(cost(),co)}</button>`+(have(cur(co))<pay()?`<div class="card row">Не хватает ${cur(co)}<button class="on" data-a="toex">Обменять</button></div>`:'')+
-  (last.length>1?last.map(x=>`<div class="card" style="--c:${R[x.r][3]}">${x.n} <small>${m(x.p,x.c)}</small></div>`).join(''):'');
+  (last.length>1?last.map(x=>`<div class="card" style="--c:${R[x.r][3]}">${x.n} <small>${m(val(x))}</small></div>`).join(''):'');
  }else if(tab===1){
   h=`<div class="row"><h2>Номеров: ${s.inv.length}</h2><button data-a="all">Продать обычные</button></div>`+(s.inv.map(item).join('')||'<small>Пока пусто. Выпусти первый номер.</small>');
  }else if(tab===2){
   h=profile();
  }else h=menu(today);
+ if(tamper){h='<div class="card">Сохранение изменили вручную, прогресс сброшен.</div>'+h;tamper=false}
  $('view').innerHTML=h;
 }
 function go(){
@@ -306,7 +446,7 @@ function go(){
  busy=true;
  add(cur(co),-pay());
  const won=Array.from({length:qty},()=>anon()||make());
- if(s.next){const o=aco;aco=s.next.c;const x=give(s.next.r);aco=o;if(x)won[0]=x;delete s.next}
+ if(s.next){for(let i=0;i<won.length&&s.next.n>0;i++){if(won[i].r===6)continue;const x=give(s.next.r,s.next.c);if(x){won[i]=x;s.next.n--}}if(s.next.n<=0)delete s.next}
  won.forEach(x=>{s.inv.unshift(x);s.opens++;s.best=Math.max(s.best,x.r)});
  save();
  $('bal').textContent=num(cur(co));
@@ -358,6 +498,7 @@ document.onclick=e=>{
 document.onchange=e=>{if(e.target.id==='xf'){xf=e.target.value;draw()}if(e.target.id==='xt')xt=e.target.value;if(e.target.id==='co'&&!busy){co=+e.target.value;last=[];draw()}};
 draw();
 const tg=window.Telegram&&window.Telegram.WebApp;if(tg){tg.ready();tg.expand()}
+})();
 </script>
 </body>
 </html>
